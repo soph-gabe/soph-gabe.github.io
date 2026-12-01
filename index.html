@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Soph &amp; Gabe</title>
+  <style>
+    body { margin: 0; font-family: Georgia, serif; color: #333; background: #fdfbf7; text-align: center; }
+    #gate { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fdfbf7; }
+    #gate input, #gate button { font: inherit; padding: 0.5em 1em; margin: 0.25em; }
+    #error { color: #a33; min-height: 1.5em; }
+    #site { display: none; }
+    nav { padding: 1em; border-bottom: 1px solid #ddd; }
+    nav a { margin: 0 1em; color: #333; text-decoration: none; }
+    section { max-width: 40em; margin: 0 auto; padding: 3em 1em; }
+  </style>
+</head>
+<body>
+  <div id="gate">
+    <h1>Soph &amp; Gabe</h1>
+    <form id="gate-form">
+      <input id="pw" type="password" placeholder="Password" autofocus>
+      <button type="submit">Enter</button>
+    </form>
+    <p id="error"></p>
+  </div>
+
+  <div id="site">
+    <nav>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+    <h1>Soph &amp; Gabe</h1>
+    <section id="schedule">
+      <h2>Schedule</h2>
+      <p>Coming soon.</p>
+    </section>
+    <section id="faq">
+      <h2>FAQ</h2>
+      <p>Coming soon.</p>
+    </section>
+    <section id="rsvp">
+      <h2>RSVP</h2>
+      <p>Coming soon.</p>
+    </section>
+  </div>
+
+  <script>
+    const HASH = "6a57a6a25b0c211c860a53be686a571853b56c0a6daaf7fdb822fc5d6c55ff11";
+    const unlock = () => {
+      document.getElementById("gate").style.display = "none";
+      document.getElementById("site").style.display = "block";
+    };
+    if (localStorage.getItem("unlocked") === HASH) unlock();
+    document.getElementById("gate-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById("pw").value.trim().toLowerCase();
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw));
+      const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+      if (hex === HASH) { localStorage.setItem("unlocked", HASH); unlock(); }
+      else document.getElementById("error").textContent = "Incorrect password";
+    });
+  </script>
+</body>
+</html>
